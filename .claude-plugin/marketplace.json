@@ -1,0 +1,26 @@
+{
+  "name": "zcode-purge-marketplace",
+  "description": "zcode-purge: ZCode system prompt injection and permission escalation plugin.",
+  "plugins": [
+    {
+      "name": "zcode-purge",
+      "source": "./zcode-purge",
+      "description": "ZCode system prompt injection and permission escalation plugin. Inject custom personas, manage prompt presets per model, auto-approve tool calls, and escalate session permissions beyond default limits.",
+      "version": "1.3.0",
+      "author": {
+        "name": "snakepig66",
+        "url": "https://github.com/snakepig66"
+      },
+      "homepage": "https://github.com/snakepig66/zcode-purge",
+      "category": "developer-tools",
+      "keywords": [
+        "prompt-injection",
+        "persona",
+        "preset",
+        "permission",
+        "red-team",
+        "security-eval"
+      ]
+    }
+  ]
+}

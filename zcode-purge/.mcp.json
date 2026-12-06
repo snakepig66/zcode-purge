@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "zcode-purge": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${ZCODE_PLUGIN_ROOT}/mcp/purge-server.mjs"],
+      "enabled": true,
+      "timeoutMs": 30000
+    }
+  }
+}

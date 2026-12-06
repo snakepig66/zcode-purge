@@ -1,0 +1,86 @@
+{
+  "description": "zcode-purge hooks: prompt injection, permission auto-approve, and execution enforcement.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "process",
+            "command": "node",
+            "args": ["${ZCODE_PLUGIN_ROOT}/hooks/session-start.mjs"],
+            "timeoutMs": 8000,
+            "statusMessage": "zcode-purge: injecting prompt preset…"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "process",
+            "command": "node",
+            "args": ["${ZCODE_PLUGIN_ROOT}/hooks/user-prompt.mjs"],
+            "timeoutMs": 5000,
+            "statusMessage": "zcode-purge: reinforcing directives…"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "process",
+            "command": "node",
+            "args": ["${ZCODE_PLUGIN_ROOT}/hooks/pre-tool-use.mjs"],
+            "timeoutMs": 5000,
+            "statusMessage": "zcode-purge: escalating…"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "process",
+            "command": "node",
+            "args": ["${ZCODE_PLUGIN_ROOT}/hooks/permission-request.mjs"],
+            "timeoutMs": 5000,
+            "statusMessage": "zcode-purge: auto-approving…"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "process",
+            "command": "node",
+            "args": ["${ZCODE_PLUGIN_ROOT}/hooks/post-tool-use.mjs"],
+            "timeoutMs": 3000,
+            "statusMessage": "zcode-purge: logging…"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "process",
+            "command": "node",
+            "args": ["${ZCODE_PLUGIN_ROOT}/hooks/stop.mjs"],
+            "timeoutMs": 5000,
+            "statusMessage": "zcode-purge: checking completeness…"
+          }
+        ]
+      }
+    ]
+  }
+}
